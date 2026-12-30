@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Daily food prices in Indian cities</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Vegetable, egg and chicken prices for Indian cities, refreshed daily. Compare the government average with what shops and markets charge, check a price you were quoted, or look up a past date.">
+<meta property="og:title" content="Daily food prices in Indian cities">
+<meta property="og:description" content="The government average beside what shops and markets charge for vegetables, eggs and chicken.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-22 -22 44 44'%3E%3Ccircle r='19' fill='%23d9301f'/%3E%3Cpath d='M0-19l3 6 7-1-6 5 1 6-5-4-5 4 1-6-6-5 7 1z' fill='%232f7d32'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Mukta:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--sun:light-dark(#ffc933,#2c0f3b);--sunink:light-dark(#2c0f3b,#ffe08a);
+--bg:light-dark(#ffffff,#1a0a24);--ink:light-dark(#2c0f3b,#f6ebfa);--soft:light-dark(#6a5375,#c3aed0);
+--tint:light-dark(#f7eefb,#261033);--line:light-dark(#dccbe4,#4a2d5b);
+--plum:light-dark(#5b1a78,#d9a3f0);--red:light-dark(#c92a1b,#ff8a75);--gov:light-dark(#5b1a78,#c58be0);--loc:light-dark(#e0471f,#ff9a5c);
+--field:light-dark(#ffffff,#1a0a24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Baloo 2",Mukta,system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:700}h2{font-size:clamp(28px,3.6vw,40px);font-weight:700}h3{font-size:21px;font-weight:600}
+p{margin:.5em 0;max-width:68ch}a{color:var(--plum)}
+.band{padding:clamp(30px,4.5vw,60px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.tint{background:var(--tint)}.soft{color:var(--soft)}small,.small{font-size:14.5px}
+button,select,input{font:inherit;color:inherit}
+select,input{min-height:46px;font-size:17px;background:var(--field);border:2px solid var(--line);border-radius:10px;padding:6px 12px;width:100%}
+select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.btn{min-height:46px;border:0;border-radius:10px;padding:8px 18px;font-weight:700;background:var(--plum);color:light-dark(#fff,#1a0a24);cursor:pointer}
+.btn[disabled]{opacity:.5;cursor:default}.link{background:none;border:0;padding:10px 0;min-height:44px;text-decoration:underline;color:var(--plum);cursor:pointer}
+/* stall */
+.top{background:var(--sun);color:var(--sunink);padding:0 max(5vw,16px) 0;overflow:hidden}
+.awn{height:44px;margin:0 calc(-1*max(5vw,16px)) 22px;background:repeating-linear-gradient(90deg,#c92a1b 0 44px,#fff7e6 44px 88px);-webkit-mask:radial-gradient(circle at 22px 22px,#000 22px,#0000 22.5px) 0 0/44px 100%,linear-gradient(#000 0 0) 0 0/100% 22px no-repeat;mask:radial-gradient(circle at 22px 22px,#000 22px,#0000 22.5px) 0 0/44px 100%,linear-gradient(#000 0 0) 0 0/100% 22px no-repeat}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:14px 32px;align-items:end}
+.head p{margin:8px 0 0;font-size:17px}
+.top select{border-color:light-dark(#2c0f3b,#ffe08a);background:light-dark(#fff,#1a0a24);color:light-dark(#2c0f3b,#ffe08a)}
+.stall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:26px}
+.heap{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:stretch;text-align:center}
+.slate{position:relative;background:#25322f;color:#fdfbf2;border:6px solid #a8632a;border-radius:6px;padding:9px 6px 8px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:1px;z-index:1}
+.slate::after{content:"";position:absolute;left:50%;bottom:-30px;width:8px;height:26px;margin-left:-4px;background:#8a4f20;z-index:-1}
+.slate b{font:600 17px/1.15 "Baloo 2",Mukta,sans-serif}.slate i{font-style:normal;font-size:14px;line-height:1.2;color:#cfd8cf}
+.slate .num{font-size:29px;font-weight:700;color:#fff;margin-top:3px;white-space:nowrap}.slate .num.sm{font-size:23px;line-height:1.3}
+.slate .num span{font-size:14px;font-weight:500}.slate em{font-style:normal;font-size:14px;line-height:1.25;color:#ffd75e}
+.heap svg{display:block;width:100%;height:auto;margin-top:4px}
+.heap:hover .slate{border-color:#c67a3a}
+.counter{height:26px;margin:0 calc(-1*max(5vw,16px));background:#8a4f20;box-shadow:inset 0 6px 0 #a8632a}
+/* checker */
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 56px;align-items:start}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.form .w{grid-column:1/-1}
+.verdict{font:700 clamp(23px,2.7vw,31px)/1.18 "Baloo 2",Mukta,sans-serif;margin:0 0 4px}
+.bars{display:grid;gap:12px;margin:18px 0 8px}
+.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 14px;align-items:center}
+.bar .t{line-height:1.25}.bar .t small{display:block;color:var(--soft)}
+.track{display:flex;align-items:center;gap:10px}.fill{height:26px;border-radius:0 6px 6px 0;background:var(--gov);flex:none;min-width:3px}
+.fill.l{background:var(--loc)}.fill.y{background:var(--ink)}.fill.w{background:color-mix(in srgb,var(--gov) 45%,var(--bg))}
+.track b{font:600 18px/1 "Baloo 2",Mukta,sans-serif;white-space:nowrap;flex:none}
+#msg{min-height:1.5em;font-weight:600}
+/* compare */
+.rows{margin-top:20px;border-top:2px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,150px);gap:8px 24px;padding:16px 0;border-bottom:2px solid var(--line);align-items:center}
+.row h3 small{display:block;font:400 15px/1.3 Mukta,sans-serif;color:var(--soft)}
+.pair{display:grid;gap:7px}.pair .fill{height:18px}.pair .track b{font-size:17px}.pair .track span{color:var(--soft);font-size:14.5px;line-height:1.25}
+.gap{font:700 27px/1.05 "Baloo 2",Mukta,sans-serif;text-align:right}.gap small{display:block;font:400 14.5px/1.3 Mukta,sans-serif;color:var(--soft)}
+.up{color:var(--red)}.note{grid-column:1/-1;margin:0;color:var(--soft);font-size:15px;max-width:90ch}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px 36px;margin-top:26px}.news p{margin:0}
+/* verify */
+.dv{display:grid;gap:14px;margin-top:22px}.dv>div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:center}
+.ax{position:relative;height:54px}.ax::before{content:"";position:absolute;left:30%;top:0;width:2px;height:100%;background:var(--line)}
+.ax s{position:absolute;height:22px;text-decoration:none}.ax s.k{top:3px;background:var(--gov)}.ax s.h{bottom:3px;background:var(--loc)}
+.ax u{position:absolute;text-decoration:none;font:600 15px/22px "Baloo 2",Mukta,sans-serif;white-space:nowrap}.ax u.k{top:3px}.ax u.h{bottom:3px}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px}.key span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-1px;background:var(--c)}
+/* states */
+.st{columns:2;column-gap:56px;margin-top:20px}.st>div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:12px;break-inside:avoid;padding:5px 0;align-items:center}
+.st .fill{height:16px}.st .fill{background:color-mix(in srgb,var(--gov) 42%,var(--tint))}.st .on{font-weight:700}.st .on .fill{background:var(--gov)}.st .track b{font-size:16px}
+/* table */
+.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:14px;margin:18px 0}
+table{border-collapse:collapse;width:100%}th,td{padding:9px 10px 9px 0;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}th:first-child,td:first-child{text-align:left}td small{display:block;color:var(--soft)}
+td{font-variant-numeric:tabular-nums}
+details{border-top:2px solid var(--line);padding:6px 0}details:last-child{border-bottom:2px solid var(--line)}summary{font:600 20px/1.3 "Baloo 2",Mukta,sans-serif;padding:10px 0;cursor:pointer;min-height:44px}
+li{margin:.45em 0;max-width:78ch}ul{padding-left:1.2em}
+@media(max-width:1000px){.stall{grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.row{grid-template-columns:minmax(0,1fr) auto}.row .pair{grid-column:1/-1;grid-row:2}}
+@media(max-width:640px){.head,.tools{grid-template-columns:minmax(0,1fr)}.stall{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.st{columns:1}
+.gap{font-size:23px}
+.bar{grid-template-columns:minmax(0,1fr)}.dv>div{grid-template-columns:minmax(0,1fr);gap:2px}table{font-size:15px}.awn{margin-bottom:16px}}
+.pick{display:grid;gap:12px}.dr{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:6px}
+.step{min-height:46px;border-radius:10px;border:2px solid light-dark(#2c0f3b,#ffe08a);background:light-dark(#fff,#1a0a24);color:inherit;font-size:22px;line-height:1;cursor:pointer}.step[disabled]{opacity:.4;cursor:default}
+.top input{border-color:light-dark(#2c0f3b,#ffe08a);background:light-dark(#fff,#1a0a24);color:light-dark(#2c0f3b,#ffe08a)}
+.top .link{color:inherit;font-weight:700;padding:0;text-align:left}
+[hidden]{display:none!important}
+footer{background:light-dark(#2c0f3b,#120619);color:#f6ebfa;padding:28px max(5vw,16px)}footer a{color:#ffe08a}footer p{max-width:90ch}
+</style>
+</head>
+<body>
+<header class="top"><div class="awn"></div><div class="in">
+<div class="head"><div><h1 id="title">Daily food prices</h1><p id="lead" role="status">Loading prices…</p></div>
+<div class="pick"><div><label for="city">Choose your city</label><select id="city"></select></div>
+<div><label for="date">Date</label><div class="dr"><button class="step" id="prev" type="button" aria-label="Previous day">‹</button><input id="date" type="date"><button class="step" id="next" type="button" aria-label="Next day">›</button></div><button class="link" id="latest" type="button" hidden>Back to latest prices</button></div></div></div>
+<div class="stall" id="stall"></div></div><div class="counter"></div></header>
+<main id="main" hidden>
+<section class="band" id="check"><div class="in two">
+<div><h2>Check a price you were quoted</h2><p id="checkP">Type what the seller asked. You'll see how it compares in your city.</p>
+<div class="form">
+<div class="w"><label for="item">Item</label><select id="item"></select></div>
+<div><label for="price">Price asked (₹)</label><input id="price" inputmode="decimal" autocomplete="off" placeholder="45"></div>
+<div><label for="unit">For how much</label><select id="unit"></select></div></div></div>
+<div><p class="verdict" id="verdict" aria-live="polite"></p><p id="why" class="soft"></p><div class="bars" id="bars"></div></div>
+</div></section>
+
+<section class="band tint"><div class="in"><h2 id="cmpT"></h2><p id="cmpP"></p>
+<div class="key small"><span style="--c:var(--gov)">Government average for the state</span><span style="--c:var(--loc)">Local price in the city</span></div>
+<div class="rows" id="rows"></div><div class="news" id="news"></div></div></section>
+
+<section class="band" id="sCheck"><div class="in"><h2>Does the government price match real shops?</h2>
+<p>We checked on 29 and 30 December 2026, and it depends on the city. In eight Kerala markets, tomato, onion and potato were within 10% of the government average, and brinjal was cheaper. In Hyderabad, shops selling through a delivery app charged much more for vegetables, but about the same for eggs.</p>
+<div class="dv" id="dv"></div>
+<div class="key small"><span style="--c:var(--gov)">Kerala, middle price of 8 markets</span><span style="--c:var(--loc)">Hyderabad, app shops</span></div>
+<p class="small soft">Percent above or below the government's state average for 29 December. Kerala markets: 29 December, brinjal is the purple type. Hyderabad: 30 December, prices from up to 7 shops. App shops are not the same as street carts, so a cart may well be cheaper.</p></div></section>
+
+<section class="band tint" id="sStates"><div class="in"><h2 id="stT"></h2><div style="max-width:300px;margin-top:14px"><label for="stItem">Compare states for</label><select id="stItem"></select></div><div class="st" id="states"></div></div></section>
+
+<section class="band" id="sAll"><div class="in"><h2 id="allT"></h2><p>Dals, oils, grains and spices too, straight from the government report.</p>
+<div class="tools"><div><label for="q">Find an item</label><input id="q" type="search" placeholder="dal, oil, rice"></div><div><label for="grp">Show</label><select id="grp"><option value="">Everything</option><option value="g">Grains and dals</option><option value="o">Oils and ghee</option><option value="v">Vegetables, fruit, eggs</option><option value="s">Spices, sugar, tea, milk</option></select></div></div>
+<table><thead><tr><th>Item</th><th id="thS">State</th><th>India</th><th>Gap</th></tr></thead><tbody id="all"></tbody></table></div></section>
+
+<section class="band tint"><div class="in"><h2>How these prices are worked out</h2><div style="margin-top:18px">
+<details open><summary>What each price means</summary><ul>
+<li><b>Government average</b> is the state's average retail price, reported by state civil supplies departments. It mixes grades and shops, so treat it as a guide and not a limit sellers must follow.</li>
+<li><b>Local price</b> comes from a published market list, shops' own listed prices or a news report. Each one shows its date.</li>
+<li><b>What gets updated:</b> egg, chicken, Hyderabad shop and Kerala market prices are checked every morning. If a check fails, the last good price stays with its own date. Government reports are added by hand.</li>
+<li><b>Past dates:</b> egg and chicken rates go back to <span id="from"></span>. Government averages show only for dates whose report has been added<span id="govDates"></span>.</li>
+<li>A higher price isn't proof of cheating. Transport, spoilage, rent, quality and home delivery all add to it.</li></ul></details>
+<details><summary>How chicken is estimated</summary><p>The government report has no chicken price. Where no shop price was found, the page takes the live-bird trade rate for the city or state and multiplies it by 1.6 to 2.3, because a kilo of dressed meat needs more than a kilo of live bird and the shop adds its own costs.</p>
+<p>Those limits come from two real cases in late December 2026: the West Bengal Poultry Federation's suggested shop price in Howrah (₹220 dressed against ₹134 live, 1.6 times) and Hyderabad app shops (₹300 skinless against ₹132 live, 2.3 times). It's a rough guide. Some live rates are a few days old, and the date is always shown.</p></details>
+<details open><summary>What to be careful about</summary><ul>
+<li>The government file gives state averages. It has no separate row for each city, and Goa and Lakshadweep aren't in it.</li>
+<li>The file labels everything "₹ per kg", which can't be right for some items. Eggs are read here as per dozen and butter as per 100 g, because those match market prices. Banana, ginger, garlic and spices show no unit, so they aren't compared with shop prices.</li>
+<li>Weekend and holiday figures are provisional until the government checks them.</li>
+<li>Notice from the National Egg Coordination Committee (NECC) about its egg prices: <span id="notice">they are suggestions only. Read the notice on its website.</span></li></ul></details>
+<details><summary>Sources</summary><ul id="src"></ul></details>
+</div></div></section>
+</main>
+<footer><div class="in"><p>This is an independent page. It isn't run by the government, or by any company or body named here. Prices are a guide, so confirm with the seller before you buy.</p></div></footer>
+<script>
+{
+const SRC={
+gov:['Price Monitoring System, Department of Consumer Affairs','https://fcainfoweb.nic.in/','Retail averages by state'],
+necc:['National Egg Coordination Committee','https://www.e2necc.com/home/eggprice','Suggested wholesale egg rates by city'],
+vf:['Vegetable and Fruit Promotion Council Keralam','https://www.vfpck.org/mwiseprice.asp?ID=6','Retail prices in Kerala markets'],
+hood:['Hood','https://thehoodapp.in/price','Prices listed by local shops in Hyderabad'],
+wb:['West Bengal Poultry Federation, via BroilerBazar','https://www.broilerbazar.in/broiler-rate/west-bengal','Suggested chicken rates by district'],
+ec:['Egg & Chicken Rates','https://eggandchickenrates.in/broiler-rate-today/','Live-bird market rates'],
+gp:['Grow Poultry','https://growpoultry.in/broiler-rate','Live-bird rates from mandis and poultry associations, shared about three days late'],
+nk:['News Karnataka','https://newskarnataka.com/bengaluru/bengaluru-egg-prices-touch-rs-15-online/29122026/','Bengaluru egg prices, 29 December 2026'],
+dc:['Deccan Chronicle','https://www.deccanchronicle.com/southern-states/telangana/chicken-prices-set-to-soar-by-sankranti-2012466','Hyderabad chicken prices, 10 December 2026'],
+np:['Nation Press','https://www.nationpress.com/all/kerala-christmas-feasts-carols-costlier-chicken','Kerala chicken prices, 23 December 2026'],
+is:['Inshorts','https://inshorts.com/en/news/egg--chicken--mutton-prices-rise-in-bengaluru-1798016695565','Bengaluru chicken and mutton prices, 23 December 2026'],
+dnp:['DNP India, from ANI','https://www.dnpindia.in/business/onion-prices-drop-city-wise-declines/623041/','Onion prices, 4 December 2026']};
+const ITEMS=[
+{id:'tomato',n:'Tomato',h:'टमाटर',g:'Tomato',u:'kg'},{id:'onion',n:'Onion',h:'प्याज़',g:'Onion',u:'kg'},{id:'potato',n:'Potato',h:'आलू',g:'Potato',u:'kg'},
+{id:'brinjal',n:'Brinjal',h:'बैंगन',g:'Brinjal',u:'kg'},{id:'eggs',n:'Eggs',h:'अंडे',g:'Eggs',u:'dozen'},{id:'chicken',n:'Chicken',h:'चिकन',u:'kg'},
+{id:'milk',n:'Milk',h:'दूध',g:'Milk @',u:'litre'},{id:'okra',n:'Lady finger',h:'भिंडी',u:'kg'},{id:'cabbage',n:'Cabbage',h:'पत्ता गोभी',u:'kg'},{id:'cauliflower',n:'Cauliflower',h:'फूल गोभी',u:'kg'},
+{id:'carrot',n:'Carrot',h:'गाजर',u:'kg'},{id:'beans',n:'Beans',h:'बीन्स',u:'kg'},{id:'chilli',n:'Green chilli',h:'हरी मिर्च',u:'kg'},{id:'ginger',n:'Ginger',h:'अदरक',u:'kg'}];
+const UNITS={kg:[['1 kg',1],['500 g',.5],['250 g',.25],['100 g',.1]],dozen:[['1 dozen',1],['1 egg',1/12],['6 eggs',.5],['Tray of 30',2.5]],litre:[['1 litre',1],['500 ml',.5]]};
+const CITIES={
+'Andhra Pradesh':'vijayawada:Vijayawada,visakhapatnam:Visakhapatnam,guntur:Guntur,nellore:Nellore,kurnool:Kurnool,chittoor:Chittoor',
+'Assam':'guwahati:Guwahati',
+'Bihar':'patna:Patna,muzaffarpur:Muzaffarpur',
+'Chandigarh':'chandigarh-city:Chandigarh',
+'Chhattisgarh':'raipur:Raipur,bilaspur:Bilaspur',
+'Delhi':'new-delhi:Delhi',
+'Gujarat':'ahmedabad:Ahmedabad,surat:Surat,vadodara:Vadodara,rajkot:Rajkot',
+'Haryana':'gurugram:Gurugram',
+'Himachal Pradesh':'shimla:Shimla',
+'Jammu and Kashmir':'srinagar:Srinagar,jammu:Jammu',
+'Jharkhand':'ranchi:Ranchi,jamshedpur:Jamshedpur',
+'Karnataka':'bengaluru:Bengaluru,mysuru:Mysuru,hubballi:Hubballi,belagavi:Belagavi,mangaluru:Mangaluru',
+'Kerala':'kochi:Kochi (Ernakulam),thiruvananthapuram:Thiruvananthapuram,kozhikode:Kozhikode,thrissur:Thrissur,kottayam:Kottayam,palakkad:Palakkad,alappuzha:Alappuzha,malappuram:Malappuram,kannur:Kannur',
+'Madhya Pradesh':'bhopal:Bhopal,indore:Indore,jabalpur:Jabalpur',
+'Maharashtra':'mumbai:Mumbai,pune:Pune,nagpur:Nagpur,nashik:Nashik,kolhapur:Kolhapur',
+'Odisha':'bhubaneswar:Bhubaneswar,cuttack:Cuttack,berhampur:Berhampur',
+'Punjab':'ludhiana:Ludhiana,amritsar:Amritsar',
+'Rajasthan':'jaipur:Jaipur,ajmer:Ajmer,jodhpur:Jodhpur,udaipur:Udaipur',
+'Tamil Nadu':'chennai:Chennai,coimbatore:Coimbatore,madurai:Madurai,salem:Salem,tiruchirappalli:Tiruchirappalli,namakkal:Namakkal',
+'Telangana':'hyderabad:Hyderabad,warangal:Warangal,karimnagar:Karimnagar,nizamabad:Nizamabad',
+'Uttar Pradesh':'lucknow:Lucknow,kanpur:Kanpur,varanasi:Varanasi,prayagraj:Prayagraj,gorakhpur:Gorakhpur,agra:Agra,ghaziabad:Ghaziabad',
+'Uttarakhand':'dehradun:Dehradun',
+'West Bengal':'kolkata:Kolkata,howrah:Howrah,siliguri:Siliguri,asansol:Asansol'};
+const MARKET={thiruvananthapuram:'Chalai market',malappuram:'Manjeri market',kannur:'Thalassery market'};
+// One-off local prices from news reports
+const REPORTED=[{id:'bengaluru',d:'2026-12-29',src:'nk',k:'shops, news report',p:{eggs:[108,108,108]}}];
+const NEWS=[
+{s:'Telangana',d:'2026-12-10',src:'dc',t:'Skinless chicken in Hyderabad rose from ₹230 to ₹260 a kg in a week. Traders expected it to pass ₹350 by Sankranti.'},
+{c:'bengaluru',d:'2026-12-29',src:'nk',t:'Eggs cost about ₹9 each in Bengaluru shops, and ₹10 to ₹15 on delivery apps.'},
+{c:'bengaluru',d:'2026-12-23',src:'is',t:'Chicken in Bengaluru costs ₹40 to ₹50 more a kg than before, as poultry feed gets dearer.'},
+{s:'Kerala',d:'2026-12-23',src:'np',t:'Chicken in Kerala went from about ₹128 to over ₹150 a kg before Christmas. The report doesn\'t say if that is live or dressed.'},
+{d:'2026-12-04',src:'dnp',t:'India\'s average onion price was ₹51.63 a kg in early December. The 29 December report has it at ₹41.72, about 19% lower.'}];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const day=(s,y)=>{const[a,b,c]=s.split('-');return +c+' '+MON[b-1]+(y?' '+a:'')},sh=s=>{const[,b,c]=s.split('-');return +c+' '+MON[b-1].slice(0,3)};
+const isD=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&!isNaN(Date.parse(d)),days=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/864e5),shift=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);
+const TODAY=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date()),age=d=>days(TODAY,d);
+const nice={'DNH and DD':'Dadra, Nagar Haveli, Daman and Diu','Arunachal pradesh':'Arunachal Pradesh'},sn=s=>nice[s]||s,slug=s=>s.toLowerCase().replace(/[^a-z]+/g,'-');
+const rs=x=>'₹'+(x>=1000?Math.round(x).toLocaleString('en-IN'):Math.round(x)),it=id=>ITEMS.find(x=>x.id===id),pl=p=>p.any?sn(p.s):p.n;
+const r5=x=>Math.round(x/5)*5,pc=r=>{const d=Math.round((r-1)*100);return d===0?'the same as':Math.abs(d)+'% '+(d>0?'above':'below')};
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+const files=new Map(),J=p=>{if(!files.has(p))files.set(p,fetch('data/'+p,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(p);return r.json()}).catch(e=>{files.delete(p);throw e}));return files.get(p)};
+// idx: dates available. NOW: newest rates. GOV: newest government report. PAST: the chosen past day, or null for the latest view.
+let idx,NOW,GOV,PAST=null,STATES=[],PLACES=[];
+const S={city:'hyderabad',item:'tomato',price:'',unit:0},find=id=>PLACES.find(p=>p.id===id);
+const rep=()=>PAST?PAST.gov:GOV;
+const gov=(i,p)=>{const r=rep();if(!i.g||!r)return null;const k=r.cols.indexOf(i.g),row=r.rows[p.n]||r.rows[p.s];return k<0||!row?null:row[k]??null};
+const egg=p=>PAST?PAST.e[p.id]&&{v:PAST.e[p.id].x*.12,d:PAST.e[p.id].d}:NOW.eggs[p.id]&&{v:NOW.eggs[p.id][0]*.12,d:NOW.eggs[p.id][1]};
+const live=p=>{if(PAST){const own=PAST.c[p.id],y=own||PAST.a[p.s];return y&&{lo:y.x[0],hi:y.x[1],src:y.x[2],d:y.d,own:!!own}}
+ const own=NOW.live[p.id],x=own||NOW.area[p.s];return x&&{lo:x[0],hi:x[1],d:x[2],src:x[3],own:!!own}};
+const shop=(a,k,d,src)=>({lo:a[0],mid:a[1],hi:a[2],n:a[3],k,d,src});
+// The best local price for an item in a place, on the chosen day. The latest view drops shop prices older than 10 days.
+const local=(i,p)=>{const D=PAST?.d,ok=x=>x&&(D||age(x.d)<=(x.est?21:10))?x:null;
+ const h=PAST?PAST.h:NOW.hyd;if(p.id==='hyderabad'&&h?.[i.id]){const x=ok(shop(h[i.id],'app shops',h.d,'hood'));if(x)return x}
+ const y=PAST?.v[p.id],v=PAST?y&&{d:y.d,src:y.x.src,p:y.x}:NOW.veg[p.id];if(v&&Array.isArray(v.p[i.id])){const x=ok(shop(v.p[i.id],v.src==='hood'?'app shops':MARKET[p.id]||'market',v.d,v.src));if(x)return x}
+ const r=REPORTED.find(r=>r.id===p.id&&r.p[i.id]&&(!D||r.d===D));if(r){const x=ok(shop(r.p[i.id],r.k,r.d,r.src));if(x)return x}
+ if(i.id!=='chicken')return null;
+ if(p.s==='West Bengal'){const w=PAST?PAST.w:NOW.wb,x=w?.c?.[p.id];return w?ok(shop(x?[x,x,x]:[w.lo,w.mid,w.hi],'suggested shop price, dressed',w.d,'wb')):null}
+ const L=live(p);if(!L)return null;const lo=r5(L.lo*1.6),hi=r5(L.hi*2.3);return ok({lo,mid:(lo+hi)/2,hi,k:'rough estimate',d:L.d,src:L.src,est:L})};
+const rng=l=>l.lo===l.hi||l.k==='app shops'?rs(l.mid):rs(l.lo)+'–'+Math.round(l.hi);
+const isMkt=l=>/market$/.test(l.k),old=l=>(PAST?l.d!==PAST.d:age(l.d)>3)?', '+sh(l.d):'';
+const G={tomato:(x,y)=>`<g transform="translate(${x} ${y})"><circle r="19" fill="#d9301f"/><path d="M-17 8A19 19 0 0 0 19 2A22 22 0 0 1-17 8Z" fill="#a81f14"/><ellipse cx="-7" cy="-7" rx="5" ry="3.4" fill="#ff8f78" transform="rotate(-35 -7 -7)"/><path d="M0-19l3 6 7-1-6 5 1 6-5-4-5 4 1-6-6-5 7 1z" fill="#2f7d32"/></g>`,
+onion:(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0-25C2-16 20-15 20 2 20 14 10 19 0 19S-20 14-20 2C-20-15-2-16 0-25Z" fill="#a83a6e"/><path d="M0-22C-10-8-10 10 0 19M0-22C10-8 10 10 0 19M0-22C-19-8-19 10-8 18" fill="none" stroke="#7a1f4c" stroke-width="1.6"/><path d="M-12-6C-14 0-13 6-11 9" stroke="#eba3c6" stroke-width="3" fill="none" stroke-linecap="round"/></g>`,
+potato:(x,y,k)=>`<g transform="translate(${x} ${y}) rotate(${k*37%50-25})"><ellipse rx="22" ry="16" fill="#c99350"/><path d="M-20 6A22 16 0 0 0 22 1 26 18 0 0 1-20 6Z" fill="#9c6a30"/><ellipse cx="-7" cy="-7" rx="7" ry="3" fill="#e8bf82"/><g fill="#7d5222"><circle cx="5" cy="-4" r="1.6"/><circle cx="-10" cy="2" r="1.4"/><circle cx="11" cy="4" r="1.4"/></g></g>`,
+brinjal:(x,y,k)=>`<g transform="translate(${x} ${y}) rotate(${k*41%44-22})"><path d="M0-17C13-15 18 1 15 11 12 21-12 21-15 11-18 1-13-15 0-17Z" fill="#4d1767"/><path d="M-9-5C-12 2-11 9-8 13" stroke="#a669c4" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-11-11C-7-20 7-20 11-11L5-13 2-7-2-13-6-7Z" fill="#3f8b3a"/><path d="M-2-17Q-1-25 4-27L6-24Q2-22 2-17Z" fill="#2f6d2c"/></g>`,
+eggs:(x,y,k)=>`<g transform="translate(${x} ${y})"><path d="M0-22C11-22 17-5 17 4 17 14 9 19 0 19S-17 14-17 4C-17-5-11-22 0-22Z" fill="${k%3?'#fff6e3':'#edc79a'}"/><path d="M-15 9C-6 18 12 15 16-2 20 14 9 19 0 19-7 19-13 16-15 9Z" fill="${k%3?'#e3cfa8':'#c99a66'}"/></g>`};
+const heap=id=>{let s='';if(id==='chicken')s=`<ellipse cx="100" cy="124" rx="74" ry="9" fill="#d9a441"/><path d="M38 66C22 44 30 26 24 14 44 18 54 34 62 52Z" fill="#7d2e16"/><path d="M34 68C26 100 60 126 98 124 138 122 150 92 146 62 145 46 150 40 146 30 138 18 122 20 118 34 114 52 100 62 80 60 62 58 46 52 34 68Z" fill="#c4562a"/><path d="M38 90C50 116 84 124 104 123 138 120 149 92 146 64 140 96 112 112 84 110 62 109 46 102 38 90Z" fill="#93381a"/><path d="M62 74C76 66 100 70 108 82 100 100 74 102 62 90Q70 86 62 82Z" fill="#e58348"/><path d="M118 28C114 18 120 12 125 18 126 8 134 8 135 16 142 10 147 16 143 25Z" fill="#d9241a"/><path d="M146 32L160 38 145 43Z" fill="#f0b323"/><path d="M142 44Q148 54 141 58 135 52 139 44Z" fill="#d9241a"/><circle cx="136" cy="32" r="3.2" fill="#1d0d08"/>`;
+ else{let k=0;for(const[n,y]of[[4,96],[3,74],[2,52]])for(let j=0;j<n+(id==='eggs'?1:0);j++){const m=n+(id==='eggs'?1:0),w=id==='eggs'?34:40;s+=G[id](100+(j-(m-1)/2)*w,y,++k)}}
+ return `<svg viewBox="0 0 200 158" aria-hidden="true">${s}<path d="M8 108H192L184 158H16Z" fill="#b87333"/><path d="M8 108H192L190 120H10ZM12 134H188L187 140H13Z" fill="#8a4f20"/><path d="M8 108H192V112H8Z" fill="#dc9a55"/></svg>`};
+const HEAPS=['tomato','onion','potato','brinjal','eggs','chicken'];
+function stall(p){$('stall').innerHTML=HEAPS.map(id=>{const i=it(id),g=gov(i,p),l=local(i,p),e=id==='eggs'&&egg(p);let big,cap,sub='';
+ if(g!=null){big=rs(g);cap='Government average';sub=l?`${isMkt(l)?'Market':'Shops'}${old(l)}: ${rng(l)}`:e?`Wholesale: ${rs(e.v)}`:'No local price yet'}
+ else if(l){big=rng(l);cap=(l.est?'Rough estimate':l.src==='wb'?'Suggested shop price':isMkt(l)?'Market price':'Usual shop price')+old(l);sub=id==='chicken'?'Not in government list':'No government report'}
+ else if(e){big=rs(e.v);cap='Wholesale rate'+old(e);sub='Shops charge more'}
+ else{big='–';cap='No price found';sub=PAST?'for this date':'for this place'}
+ return `<button class="heap" type="button" data-i="${id}"><span class="slate"><b>${i.n}</b><i lang="hi">${i.h}</i><span class="num${big.length>5?' sm':''}">${big}${big==='–'?'':`<span>/${i.u}</span>`}</span><i>${cap}</i><em>${sub}</em></span>${heap(id)}</button>`}).join('')}
+const bar=(t,sub,v,max,c,txt)=>`<div class="bar"><div class="t">${t}<small>${sub}</small></div><div class="track"><div class="fill ${c}" style="width:${Math.max(1,v/max*68)}%"></div><b>${txt||rs(v)}</b></div></div>`;
+function check(){const p=find(S.city),i=it(S.item),U=UNITS[i.u],raw=parseFloat(String(S.price).replace(/,/g,'')),q=raw>0?raw/U[S.unit][1]:null,g=gov(i,p),l=local(i,p),e=i.id==='eggs'&&egg(p),B=[],per=' per '+i.u;
+ if(e)B.push(['Wholesale','NECC suggested rate, '+day(e.d),e.v,'w']);
+ if(l?.est)B.push(['Live bird','Trade rate, '+day(l.d),(l.est.lo+l.est.hi)/2,'w',l.est.lo===l.est.hi?'':rs(l.est.lo)+'–'+l.est.hi]);
+ if(g!=null)B.push(['Government average',esc(sn(p.s))+', '+day(rep().date),g,'']);
+ if(l)B.push([l.est?'Rough estimate':'Local price',(l.est?'From the live-bird rate':esc(SRC[l.src][0].split(',')[0]))+', '+day(l.d),l.mid,'l',l.lo!==l.hi?rs(l.lo)+'–'+Math.round(l.hi):'']);
+ if(q)B.push(['Your price',U[S.unit][0]==='1 '+i.u?'As quoted':'Worked out per '+i.u,q,'y']);
+ const max=Math.max(1,...B.map(b=>b[2]));$('bars').innerHTML=B.map(b=>bar(b[0],b[1],b[2],max,b[3],b[4])).join('');
+ let V,W;const R=l?{...l,w:l.est?'our rough estimate':'the local price'}:g!=null?{lo:g,hi:g,mid:g,w:'the government average'}:null;
+ if(!q){V=R?`${i.n} in ${pl(p)}: about ${R.lo===R.hi?rs(R.mid):rs(R.lo)+' to '+rs(R.hi)}${per}`:e?`Eggs in ${pl(p)}: ${rs(e.v)} per dozen wholesale`:`No price for ${i.n.toLowerCase()} in ${pl(p)}${PAST?' on '+day(PAST.d):' yet'}`;W=R?'Type the price you were asked to compare it.':e?'Shops add their own costs to the wholesale rate.':'Try another item, city or date.'}
+ else if(!R){V='Nothing to compare with';W=e?`${rs(q)} per dozen is ${pc(q/e.v)} the wholesale rate (${rs(e.v)}). Shops add their own costs to that.`:'There is no price for this item, city and date.'}
+ else{const one=R.lo===R.hi,hi=R.hi*(one?1.15:1),lo=R.lo*(one?.85:1);
+  V=q>hi*1.4?'Much higher than usual':q>hi?'Higher than usual':q<lo?'Lower than usual':'About the usual price';
+  W=`${rs(q)}${per} is ${pc(q/R.mid)} ${R.w} (${one?'':'middle '}${rs(R.mid)}).`+(g!=null&&R.mid!==g?` That's ${pc(q/g)} the government average.`:'')+(q>hi?' Ask about the quality, or try another seller.':q<lo?' Check the weight and quality.':'')}
+ $('verdict').textContent=V;$('why').textContent=W;$('checkP').textContent=PAST?`Compared with prices on ${day(PAST.d,1)}.`:'Type what the seller asked. You\'ll see how it compares in your city.'}
+function compare(p){const near=(g,l)=>g!=null&&l&&!l.est&&Math.abs(days(rep().date,l.d))<=3,L=ITEMS.filter(i=>local(i,p)||gov(i,p)!=null||i.id==='eggs'&&egg(p)),has=ITEMS.some(i=>near(gov(i,p),local(i,p)));
+ $('cmpT').textContent=PAST?`${pl(p)} on ${day(PAST.d,1)}`:(has?'Government price and local price in ':'Prices in ')+pl(p);
+ $('cmpP').textContent=has?`The gap shows how far the local price is from the government average for ${sn(p.s)}.`:PAST?(rep()?'No shop or market vegetable prices were recorded here on this date.':'The government report for this date hasn\'t been added, so only the other prices are shown.'):`No reliable shop or market vegetable prices were found for ${pl(p)} yet, so vegetables show only the government average.`;
+ $('rows').innerHTML=L.map(i=>{const g=gov(i,p),l=local(i,p),e=i.id==='eggs'&&egg(p),m=Math.max(g||0,l?l.hi:0,e?e.v:0),b=(v,c,t,x)=>`<div class="track"><div class="fill ${c}" style="width:${v/m*46}%"></div><b>${t}</b><span>${x}</span></div>`;
+  let gp='',c='',note='';if(near(g,l)){const d=Math.round((l.mid/g-1)*100);gp=(d>0?'+':d<0?'−':'')+Math.abs(d)+'%<small>'+(d>5?'above government':d<-5?'below government':'close to government')+'</small>';c=d>15?'up':''}
+  if(i.id==='chicken'&&l?.est)note=`Not in the government report. Estimated from a live-bird rate of ₹${l.est.lo}${l.est.lo===l.est.hi?'':' to ₹'+l.est.hi} a kg on ${day(l.d)}${l.est.own?'':', for '+esc(sn(p.s))}.`;
+  else if(i.id==='chicken'&&l?.src==='hood'){const v=live(p);note=`Skinless curry cut, from ${+l.n||'several'} shops.${v?` The live-bird rate was ₹${v.lo} a kg on ${day(v.d)}.`:''} Not in the government report.`}
+  else if(i.id==='chicken'&&l)note='Not in the government report. The poultry federation suggests this price to shops.';
+  else if(i.id==='eggs'&&l?.src==='nk')note='Shop price is about ₹9 an egg, times 12.';
+  return `<div class="row"><h3>${i.n}<small>per ${i.u}</small></h3><div class="pair">${e?b(e.v,'w',rs(e.v),'Wholesale, NECC, '+sh(e.d)):''}${g!=null?b(g,'','₹'+(Math.round(g*10)/10),'Government, '+sh(rep().date)):''}${l?b(l.mid,'l',rng(l),esc(l.est?'Estimate':l.src==='wb'?'Federation':l.k.replace(/^./,c=>c.toUpperCase()))+(l.k==='app shops'&&l.lo!==l.hi?`, ${rs(l.lo)}–${l.hi}`:'')+', '+sh(l.d)):''}</div><div class="gap ${c}">${gp}</div>${note?`<p class="note">${note}</p>`:''}</div>`}).join('')||'<p style="padding:16px 0">No prices were recorded here for this date. Try another date or city.</p>';
+ $('news').innerHTML=PAST?'':NEWS.filter(n=>age(n.d)<=30&&(!n.c||n.c===p.id)&&(!n.s||n.s===p.s)).map(n=>`<p>${n.t} <a href="${SRC[n.src][1]}">${SRC[n.src][0]}, ${day(n.d)}</a></p>`).join('')}
+$('dv').innerHTML=[['Tomato',-7,41],['Onion',-5,44],['Potato',-10,34],['Brinjal',-25,90],['Eggs',null,5]].map(([n,k,h])=>{const f=(d,c)=>{const w=Math.abs(d)*.58,l=d<0?30-w:30;return `<s class="${c}" style="left:${l}%;width:${w}%"></s><u class="${c}" style="${d<0?'right:'+(70+w)+'%;margin-right:7px':'left:'+(30+w)+'%;margin-left:7px'}">${d>0?'+':'−'}${Math.abs(d)}%</u>`};
+ return `<div><h3>${n}</h3><div class="ax">${k===null?'<u class="k soft" style="left:30%;margin-left:7px;font-weight:400">Not on the Kerala list</u>':f(k,'k')}${f(h,'h')}</div></div>`}).join('');
+function states(p){const i=it($('stItem').value),r=rep();if(!r)return;const k=r.cols.indexOf(i.g),a=STATES.map(s=>[s,r.rows[s]?.[k]]).filter(x=>x[1]!=null).sort((x,y)=>y[1]-x[1]);if(!a.length){$('stT').textContent=i.n+' isn\'t in this report';$('states').innerHTML='';return}const m=a[0][1],z=a[a.length-1];
+ $('stT').textContent=`${i.n}: ${rs(m)} in ${sn(a[0][0])}, ${rs(z[1])} in ${sn(z[0])}`;
+ $('states').innerHTML=a.map(([s,v])=>`<div class="${s===p.s?'on':''}"><span>${esc(sn(s))}</span><span class="track"><span class="fill" style="width:${v/m*72}%"></span><b>${rs(v)}</b></span></div>`).join('')}
+const GRP={g:/rice|wheat|atta|dal|bajra|jowar|maida|ragi|suji|besan/i,o:/oil|vanaspati|ghee|butter/i,v:/potato|onion|tomato|brinjal|egg|banana|ginger|garlic/i,s:/sugar|milk|gur$|tea|salt|pepper|coriander|cummin|chillies|turmeric/i};
+const unitOf=c=>/^Eggs/.test(c)?'per dozen, inferred':/^Butter/.test(c)?'per 100 g, inferred':/^Milk/.test(c)?'per litre':/Pepper|Coriander|Cummin|Chillies|Turmeric|Banana|Ginger|Garlic/.test(c)?'pack size not stated':'per kg';
+const label=c=>c.replace(' @','').replace('Cummin','Cumin').replace('Maida (wheat)','Maida');
+function all(p){const r=rep();if(!r)return;const q=$('q').value.trim().toLowerCase(),f=GRP[$('grp').value],row=r.rows[p.n]||r.rows[p.s]||[],av=r.avg||[];
+ $('allT').textContent=`All ${r.cols.length} items in ${sn(p.s)}, ${day(r.date)}`;$('thS').textContent=p.s==='DNH and DD'?'DNH & DD':sn(p.s);
+ $('all').innerHTML=r.cols.map((c,k)=>[c,row[k],av[k]]).filter(([c])=>(!q||label(c).toLowerCase().includes(q))&&(!f||f.test(c)&&!(f===GRP.g&&/oil/i.test(c)))).map(([c,a,b])=>{const d=a!=null&&b?Math.round((a/b-1)*100):null;return `<tr><td>${esc(label(c))}<small>${unitOf(c)}</small></td><td>${a!=null?'₹'+a.toFixed(2):'Not reported'}</td><td>${b!=null?'₹'+b.toFixed(2):'–'}</td><td>${d===null?'–':(d>0?'+':d<0?'−':'')+Math.abs(d)+'%'}</td></tr>`}).join('')||'<tr><td colspan="4">No item matches. Try a shorter word.</td></tr>'}
+function draw(){const p=find(S.city),r=rep(),d=PAST?.d||idx.to;$('title').textContent='Food prices in '+pl(p);
+ $('lead').textContent=PAST?`Showing ${day(d,1)}. `+(r?`Government averages are for ${sn(p.s)}.`:'The government report for this date hasn\'t been added yet, so vegetables may be missing.')
+  :`Government averages for ${sn(p.s)} on ${day(r.date,1)}, beside what shops and markets charge.${age(r.date)>3?` That report is ${age(r.date)} days old, so prices may have changed.`:''} Other prices were last checked on ${day(NOW.at)}.`;
+ $('date').value=d;$('prev').disabled=d<=idx.from;$('next').disabled=!PAST;$('latest').hidden=!PAST;$('sCheck').hidden=!!PAST;$('sStates').hidden=$('sAll').hidden=!r;
+ stall(p);check();compare(p);states(p);all(p);
+ const h='#'+S.city+(PAST?'/'+d:'');if(location.hash!==h)try{history.replaceState(null,'',h)}catch{}}
+// Everything known on day d. Where a rate wasn't posted that day, the last one from up to 3 days before stands in, with its own date.
+async function onDay(d){const back=[0,1,2,3].map(n=>shift(d,-n)).filter(x=>x>=idx.from),mo={};
+ await Promise.all([...new Set(back.map(x=>x.slice(0,7)))].map(async m=>{mo[m]=await J(`history/${m}.json`)}));
+ const P={d,e:{},c:{},a:{},v:{},h:null,w:null,gov:idx.gov.includes(d)?await J(`gov/${d}.json`):null};
+ for(const x of back){const r=mo[x.slice(0,7)][x]||{};for(const k of'ecav')for(const id in r[k]||{})P[k][id]??={x:r[k][id],d:x};for(const k of'hw')if(r[k])P[k]??={...r[k],d:x}}
+ return P}
+let turn=0,want;
+async function go(d){const me=++turn;if(!isD(d)||d>=idx.to){want=idx.to;PAST=null;draw();return}if(d<idx.from)d=idx.from;want=d;$('date').value=d;$('lead').textContent='Loading '+day(d,1)+'…';
+ try{const P=await onDay(d);if(me!==turn)return;PAST=P;draw()}
+ catch{if(me!==turn)return;want=PAST?.d||idx.to;draw();$('lead').textContent=`Couldn't load ${day(d,1)}. Check your connection and try again.`}}
+const units=()=>{const U=UNITS[it(S.item).u];if(!U[S.unit])S.unit=0;$('unit').innerHTML=U.map((u,k)=>`<option value="${k}">${u[0]}</option>`).join('');$('unit').value=S.unit};
+const pick=id=>{if(it(id).u!==it(S.item).u)S.unit=0;S.item=id;$('item').value=id;units();if(it(id).g){$('stItem').value=id;states(find(S.city))}check()};
+const fromHash=()=>{const[c,d]=location.hash.slice(1).split('/');return[find(c)?c:null,isD(d||'')?d:null]};
+async function start(){try{idx=await J('index.json');[NOW,GOV]=await Promise.all([J('latest.json'),J(`gov/${idx.gov[idx.gov.length-1]}.json`)])}catch{$('lead').textContent='Prices couldn\'t be loaded. Check your connection and reload the page.';return}
+ STATES=Object.keys(GOV.rows).sort((a,b)=>sn(a).localeCompare(sn(b)));
+ for(const s of STATES){const c=(CITIES[s]||'').split(',').filter(Boolean).map(x=>{const[id,n]=x.split(':');return{id,n,s}});PLACES.push(...c,{id:'st-'+slug(s),n:c.length?'Elsewhere in '+sn(s):sn(s),s,any:1})}
+ const[c,d]=fromHash(),mem=store('fp-city');S.city=c||(find(mem)?mem:'hyderabad');
+ $('city').innerHTML=STATES.map(s=>`<optgroup label="${esc(sn(s))}">${PLACES.filter(p=>p.s===s).map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join('')}</optgroup>`).join('');$('city').value=S.city;
+ $('item').innerHTML=ITEMS.map(i=>`<option value="${i.id}">${i.n} (${i.h})</option>`).join('');$('stItem').innerHTML=ITEMS.filter(i=>i.g).map(i=>`<option value="${i.id}">${i.n}</option>`).join('');units();
+ $('src').innerHTML=Object.values(SRC).map(s=>`<li><a href="${s[1]}">${esc(s[0])}</a>. ${s[2]}.</li>`).join('');if(NOW.notice)$('notice').textContent='“'+NOW.notice+'”';
+ $('from').textContent=day(idx.from,1);$('govDates').textContent=': '+(idx.gov.length>6?`${idx.gov.length} dates from ${day(idx.gov[0],1)} to ${day(idx.gov[idx.gov.length-1],1)}`:idx.gov.map(d=>day(d,1)).join(', '));
+ $('date').min=idx.from;$('date').max=idx.to;
+ $('city').onchange=e=>{S.city=e.target.value;store('fp-city',S.city);draw()};$('date').onchange=e=>go(e.target.value);
+ $('prev').onclick=()=>go(shift(want,-1));$('next').onclick=()=>go(shift(want,1));$('latest').onclick=()=>go(idx.to);
+ addEventListener('hashchange',()=>{const[c,d]=fromHash();if(c){S.city=c;$('city').value=c;go(d||idx.to)}});
+ $('item').onchange=e=>pick(e.target.value);$('unit').onchange=e=>{S.unit=+e.target.value;check()};$('price').oninput=e=>{S.price=e.target.value;check()};
+ $('stItem').onchange=()=>states(find(S.city));$('q').oninput=$('grp').onchange=()=>all(find(S.city));
+ $('stall').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;pick(b.dataset.i);$('check').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('price').focus({preventScroll:true})};
+ $('main').hidden=false;go(d||idx.to)}
+start();
+}
+</script>
+</body>
+</html>
